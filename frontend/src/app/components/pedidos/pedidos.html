@@ -1,0 +1,46 @@
+<section class="pedidos">
+  <h2 class="titulo">Mis pedidos</h2>
+
+  @if (!auth.logueado()) {
+    <p class="aviso">
+      Inicia sesión para ver tus pedidos.
+      <a routerLink="/login">Ingresar</a>
+    </p>
+  } @else if (estado() === 'cargando') {
+    <p class="aviso">Cargando pedidos...</p>
+  } @else if (estado() === 'error') {
+    <p class="aviso error">No pudimos cargar tus pedidos. Intenta iniciar sesión de nuevo.</p>
+  } @else {
+    @for (p of pedidos(); track p.id) {
+      <article class="pedido">
+        <header>
+          <div>
+            <strong>Pedido #{{ p.id }}</strong>
+            <span class="fecha">{{ p.created_at | date: 'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <span class="estado">{{ p.estado }}</span>
+        </header>
+
+        @for (i of p.items; track i.id) {
+          <div class="linea">
+            @if (imagen(i.producto)) {
+              <img [src]="imagen(i.producto)" [alt]="i.producto.name">
+            }
+            <div class="detalle">
+              <span class="nombre">{{ i.producto.name }}</span>
+              <span class="cantidad">{{ i.cantidad }} x $ {{ i.precio | number: '1.2-2' }}</span>
+            </div>
+            <strong>$ {{ i.precio * i.cantidad | number: '1.2-2' }}</strong>
+          </div>
+        }
+
+        <footer>Total: <strong>$ {{ p.total | number: '1.2-2' }}</strong></footer>
+      </article>
+    } @empty {
+      <p class="aviso">
+        Todavía no hiciste ningún pedido.
+        <a routerLink="/catalogo">Ir al catálogo</a>
+      </p>
+    }
+  }
+</section>

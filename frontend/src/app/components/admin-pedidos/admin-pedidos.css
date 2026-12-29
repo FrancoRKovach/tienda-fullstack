@@ -1,0 +1,31 @@
+.subtitulo {
+  margin: 0 0 1rem;
+  color: var(--azul);
+}
+
+.correo {
+  display: block;
+  color: var(--gris);
+}
+
+/* El selector de estado toma el color del estado (clases estado-* globales) */
+.selector {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.selector:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.nota {
+  color: var(--gris);
+  font-size: 0.85rem;
+}

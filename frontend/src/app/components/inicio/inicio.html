@@ -1,0 +1,85 @@
+@if (error()) {
+  <p class="aviso error">
+    No pudimos conectar con el servidor. Revisa que Laravel y MySQL estén encendidos.
+  </p>
+}
+
+<!-- 1. CARRUSEL -->
+<app-carrusel [ofertas]="ofertas()" [destacados]="destacados()" />
+
+<!-- 2. BENEFICIOS -->
+<section class="beneficios">
+  <div class="beneficio">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    <div><strong>Envío gratis</strong><span>En compras desde $80</span></div>
+  </div>
+  <div class="beneficio">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+    <div><strong>3 cuotas sin interés</strong><span>Con todas las tarjetas</span></div>
+  </div>
+  <div class="beneficio">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>
+    <div><strong>Cambios gratis</strong><span>Tienes 30 días</span></div>
+  </div>
+  <div class="beneficio">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <div><strong>Compra segura</strong><span>Tus datos protegidos</span></div>
+  </div>
+</section>
+
+<!-- 3. CATEGORÍAS (vienen de la base de datos) -->
+<section class="seccion">
+  <div class="seccion-cabecera">
+    <h2 class="titulo">Compra por categoría</h2>
+  </div>
+  <div class="categorias">
+    @for (c of categorias(); track c.id; let i = $index) {
+      <a
+        class="categoria"
+        [class]="'categoria color-' + (i % 3)"
+        routerLink="/catalogo"
+        [queryParams]="{ categoria: c.name }">
+        <span class="cat-nombre">{{ c.name }}</span>
+        <span class="cat-total">{{ c.products_count }} productos</span>
+        <span class="cat-flecha">→</span>
+      </a>
+    }
+  </div>
+</section>
+
+<!-- 4. OFERTAS DE LA SEMANA -->
+<section class="seccion">
+  <div class="seccion-cabecera">
+    <h2 class="titulo">Ofertas de la semana</h2>
+    <a class="ver-todas" routerLink="/ofertas">Ver todas →</a>
+  </div>
+  <div class="grid-productos">
+    @for (p of ofertas().slice(0, 4); track p.id) {
+      <app-tarjeta-producto [producto]="p" />
+    }
+  </div>
+</section>
+
+<!-- 5. BANNER PARA REGISTRARSE (solo si no hay sesión) -->
+@if (!auth.logueado()) {
+  <section class="promo">
+    <div>
+      <h2>Crea tu cuenta y compra más rápido</h2>
+      <p>Guarda tus pedidos, sigue tus compras y entérate primero de las ofertas.</p>
+    </div>
+    <a class="promo-boton" routerLink="/registro">Crear cuenta</a>
+  </section>
+}
+
+<!-- 6. DESTACADOS -->
+<section class="seccion">
+  <div class="seccion-cabecera">
+    <h2 class="titulo">Productos destacados</h2>
+    <a class="ver-todas" routerLink="/catalogo">Ver catálogo →</a>
+  </div>
+  <div class="grid-productos">
+    @for (p of destacados().slice(0, 4); track p.id) {
+      <app-tarjeta-producto [producto]="p" />
+    }
+  </div>
+</section>

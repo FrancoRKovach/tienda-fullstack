@@ -1,0 +1,37 @@
+<article class="tarjeta">
+  <div class="foto">
+    @if (enOferta()) {
+      <span class="etiqueta">-{{ descuento() }}%</span>
+    }
+    @if (imagen()) {
+      <img [src]="imagen()" [alt]="producto().name" loading="lazy">
+    } @else {
+      <div class="sin-foto">Sin foto</div>
+    }
+  </div>
+
+  <div class="cuerpo">
+    <span class="categoria">{{ producto().category?.name }}</span>
+    <h3>{{ producto().name }}</h3>
+
+    <div class="precios">
+      <span class="precio">$ {{ precioFinal() | number: '1.2-2' }}</span>
+      @if (enOferta()) {
+        <span class="precio-viejo">$ {{ precioLista() | number: '1.2-2' }}</span>
+      }
+    </div>
+    <p class="cuotas">3 cuotas sin interés de $ {{ precioFinal() / 3 | number: '1.2-2' }}</p>
+
+    @if (agotado()) {
+      <p class="stock agotado">Agotado</p>
+    } @else if (pocasUnidades()) {
+      <p class="stock pocas">¡Últimas {{ producto().stock }} unidades!</p>
+    } @else {
+      <p class="stock">Envío gratis desde $80</p>
+    }
+
+    <button class="boton" (click)="agregar()" [disabled]="agotado()">
+      {{ agotado() ? 'Sin stock' : 'Añadir al carrito' }}
+    </button>
+  </div>
+</article>

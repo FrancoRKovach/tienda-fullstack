@@ -1,0 +1,48 @@
+@if (error()) {
+  <p class="aviso error">{{ error() }}</p>
+} @else if (!datos()) {
+  <p class="aviso">Cargando resumen...</p>
+} @else {
+  <div class="tarjetas">
+    <div class="tarjeta destacada">
+      <span class="etiqueta">Ventas totales</span>
+      <strong>$ {{ datos().ventas | number: '1.2-2' }}</strong>
+      <small>sin contar pedidos cancelados</small>
+    </div>
+    <div class="tarjeta">
+      <span class="etiqueta">Pedidos</span>
+      <strong>{{ datos().pedidos }}</strong>
+      <small>{{ datos().pendientes }} pendientes</small>
+    </div>
+    <div class="tarjeta">
+      <span class="etiqueta">Productos</span>
+      <strong>{{ datos().productos }}</strong>
+      <small>en el catálogo</small>
+    </div>
+    <div class="tarjeta">
+      <span class="etiqueta">Clientes</span>
+      <strong>{{ datos().clientes }}</strong>
+      <small>cuentas registradas</small>
+    </div>
+  </div>
+
+  <h3 class="subtitulo">Stock bajo (5 unidades o menos)</h3>
+  @if (datos().bajo_stock.length === 0) {
+    <p class="aviso ok">Todos los productos tienen stock suficiente.</p>
+  } @else {
+    <div class="tabla-caja">
+      <table class="tabla">
+        <thead><tr><th>Producto</th><th>Stock</th></tr></thead>
+        <tbody>
+          @for (p of datos().bajo_stock; track p.id) {
+            <tr>
+              <td>{{ p.name }}</td>
+              <td [class.cero]="p.stock === 0">{{ p.stock === 0 ? 'Agotado' : p.stock }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p><a routerLink="/admin/productos">Ir a gestionar productos →</a></p>
+  }
+}

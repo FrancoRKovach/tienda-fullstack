@@ -1,0 +1,31 @@
+<section class="catalogo">
+  <h2 class="titulo">Catálogo</h2>
+
+  <div class="filtros">
+    @for (c of categorias(); track c) {
+      <button
+        class="filtro"
+        [class.activo]="c === categoriaActiva()"
+        (click)="categoriaActiva.set(c)">
+        {{ c }}
+      </button>
+    }
+    <span class="contador">{{ filtrados().length }} productos</span>
+  </div>
+
+  @if (estado() === 'cargando') {
+    <p class="aviso">Cargando productos...</p>
+  } @else if (estado() === 'error') {
+    <p class="aviso error">
+      No pudimos cargar los productos. Revisa que el servidor de Laravel y MySQL estén encendidos.
+    </p>
+  } @else {
+    <div class="grid-productos">
+      @for (p of filtrados(); track p.id) {
+        <app-tarjeta-producto [producto]="p" />
+      } @empty {
+        <p class="aviso">No hay productos en esta categoría.</p>
+      }
+    </div>
+  }
+</section>

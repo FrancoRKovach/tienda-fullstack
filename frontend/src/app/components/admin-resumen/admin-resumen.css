@@ -1,0 +1,49 @@
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+.tarjeta.destacada {
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  border: none;
+  color: var(--blanco);
+}
+
+.etiqueta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+
+.tarjeta strong {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.tarjeta small {
+  opacity: 0.75;
+}
+
+.subtitulo {
+  margin: 0 0 1rem;
+  color: var(--azul);
+}
+
+.cero {
+  color: #b42318;
+  font-weight: 700;
+}

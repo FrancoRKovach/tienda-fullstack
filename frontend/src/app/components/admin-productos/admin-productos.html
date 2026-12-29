@@ -1,0 +1,99 @@
+<div class="barra">
+  <h3>Productos ({{ productos().length }})</h3>
+  <button class="btn btn-primario" (click)="nuevo()">+ Nuevo producto</button>
+</div>
+
+@if (mensaje()) {
+  <p class="aviso ok">{{ mensaje() }}</p>
+}
+@if (error() && !mostrarForm()) {
+  <p class="aviso error">{{ error() }}</p>
+}
+
+@if (mostrarForm()) {
+  <form class="formulario" (ngSubmit)="guardar()">
+    <h4>{{ editandoId() ? 'Editar producto' : 'Nuevo producto' }}</h4>
+
+    <div class="campos">
+      <label class="ancho">Nombre
+        <input type="text" name="name" [(ngModel)]="form.name" required>
+      </label>
+
+      <label>Categoría
+        <select name="category_id" [(ngModel)]="form.category_id" required>
+          <option [ngValue]="null" disabled>Elige una...</option>
+          @for (c of categorias(); track c.id) {
+            <option [ngValue]="c.id">{{ c.name }}</option>
+          }
+        </select>
+      </label>
+
+      <label>Stock
+        <input type="number" name="stock" min="0" step="1" [(ngModel)]="form.stock" required>
+      </label>
+
+      <label>Precio ($)
+        <input type="number" name="price" min="0" step="0.01" [(ngModel)]="form.price" required>
+      </label>
+
+      <label>Precio de oferta ($) <small>(vacío = sin oferta)</small>
+        <input type="number" name="precio_oferta" min="0" step="0.01" [(ngModel)]="form.precio_oferta">
+      </label>
+
+      <label class="ancho">Descripción
+        <textarea name="description" rows="3" [(ngModel)]="form.description"></textarea>
+      </label>
+
+      <label class="ancho">Foto <small>(JPG, PNG o WebP, máx. 2 MB{{ editandoId() ? '; si no eliges una se conserva la actual' : '' }})</small>
+        <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" (change)="elegirArchivo($event)">
+      </label>
+
+      <label class="check ancho">
+        <input type="checkbox" name="destacado" [(ngModel)]="form.destacado">
+        Mostrar como producto destacado en el inicio
+      </label>
+    </div>
+
+    @if (error()) {
+      <p class="aviso error">{{ error() }}</p>
+    }
+
+    <div class="acciones">
+      <button type="button" class="btn" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn btn-primario" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando...' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+}
+
+<div class="tabla-caja">
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Foto</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Oferta</th><th>Stock</th><th>Dest.</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of productos(); track p.id) {
+        <tr>
+          <td>
+            @if (imagen(p)) {
+              <img class="mini" [src]="imagen(p)" [alt]="p.name">
+            }
+          </td>
+          <td><strong>{{ p.name }}</strong></td>
+          <td>{{ p.category?.name }}</td>
+          <td>$ {{ p.price | number: '1.2-2' }}</td>
+          <td>{{ p.precio_oferta != null ? '$ ' + (p.precio_oferta | number: '1.2-2') : '—' }}</td>
+          <td [class.cero]="p.stock === 0">{{ p.stock }}</td>
+          <td>{{ p.destacado ? '★' : '' }}</td>
+          <td class="botones">
+            <button class="btn" (click)="editar(p)">Editar</button>
+            <button class="btn btn-peligro" (click)="eliminar(p)">Eliminar</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

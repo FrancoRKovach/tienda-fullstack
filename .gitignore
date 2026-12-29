@@ -1,0 +1,15 @@
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Se ignoran por carpeta en backend/.gitignore y frontend/.gitignore,
+# pero se repite aquí por seguridad: nunca subir secretos ni dependencias.
+.env
+.env.*
+!.env.example
+node_modules/
+vendor/

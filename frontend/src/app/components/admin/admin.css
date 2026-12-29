@@ -1,0 +1,25 @@
+.pestanas {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 2px solid var(--borde);
+}
+
+.pestanas a {
+  padding: 0.7rem 1.3rem;
+  margin-bottom: -2px;               /* la línea activa tapa el borde gris */
+  color: var(--gris);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s;
+}
+
+.pestanas a:hover {
+  color: var(--azul-claro);
+}
+
+.pestanas a.activa {
+  color: var(--azul);
+  border-bottom-color: var(--naranja);
+}

@@ -1,0 +1,52 @@
+<section class="carrito">
+  <h2 class="titulo">Tu carrito</h2>
+
+  @if (pedidoCreado(); as pedido) {
+    <!-- Confirmación después de comprar -->
+    <div class="exito">
+      <h3>¡Gracias por tu compra!</h3>
+      <p>
+        Tu pedido <strong>#{{ pedido.id }}</strong> se registró por un total de
+        <strong>$ {{ pedido.total | number: '1.2-2' }}</strong>.
+      </p>
+      <div class="acciones">
+        <a class="boton-link" routerLink="/pedidos">Ver mis pedidos</a>
+        <a routerLink="/catalogo">Seguir comprando</a>
+      </div>
+    </div>
+  } @else {
+    @for (item of carrito.items(); track item.id) {
+      <article class="item">
+        <div class="info">
+          <h3>{{ item.name }}</h3>
+          <p>$ {{ item.price | number: '1.2-2' }} x {{ item.cantidad }}</p>
+        </div>
+        <strong>$ {{ item.price * item.cantidad | number: '1.2-2' }}</strong>
+        <button class="quitar" (click)="carrito.quitar(item.id)">Quitar</button>
+      </article>
+    } @empty {
+      <p class="vacio">Tu carrito está vacío.</p>
+      <a routerLink="/catalogo">Volver al catálogo</a>
+    }
+
+    @if (carrito.items().length > 0) {
+      <div class="resumen">
+        <p class="total">Total: $ {{ carrito.total() | number: '1.2-2' }}</p>
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+        @if (!auth.logueado()) {
+          <p class="nota">Inicia sesión para finalizar tu compra.</p>
+        }
+
+        <div class="acciones">
+          <button class="vaciar" (click)="carrito.vaciar()">Vaciar carrito</button>
+          <button class="comprar" (click)="finalizar()" [disabled]="enviando()">
+            {{ enviando() ? 'Procesando...' : auth.logueado() ? 'Finalizar compra' : 'Ingresar para comprar' }}
+          </button>
+        </div>
+      </div>
+    }
+  }
+</section>

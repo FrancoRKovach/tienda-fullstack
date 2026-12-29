@@ -1,0 +1,52 @@
+<h3 class="subtitulo">Pedidos ({{ pedidos().length }})</h3>
+
+@if (mensaje()) {
+  <p class="aviso ok">{{ mensaje() }}</p>
+}
+@if (error()) {
+  <p class="aviso error">{{ error() }}</p>
+}
+
+@if (cargando()) {
+  <p class="aviso">Cargando pedidos...</p>
+} @else if (pedidos().length === 0) {
+  <p class="aviso">Todavía no hay pedidos.</p>
+} @else {
+  <div class="tabla-caja">
+    <table class="tabla">
+      <thead>
+        <tr><th>#</th><th>Fecha</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        @for (p of pedidos(); track p.id) {
+          <tr>
+            <td><strong>#{{ p.id }}</strong></td>
+            <td>{{ p.created_at | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              {{ p.user?.name }}
+              <small class="correo">{{ p.user?.email }}</small>
+            </td>
+            <td>
+              @for (i of p.items; track i.id) {
+                <div>{{ i.cantidad }} x {{ i.producto?.name }}</div>
+              }
+            </td>
+            <td><strong>$ {{ p.total | number: '1.2-2' }}</strong></td>
+            <td>
+              <select
+                class="selector estado-{{ p.estado }}"
+                [value]="p.estado"
+                [disabled]="p.estado === 'cancelado'"
+                (change)="alElegir(p, $event)">
+                @for (e of estados; track e) {
+                  <option [value]="e" [selected]="e === p.estado">{{ e }}</option>
+                }
+              </select>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">Al cancelar un pedido, las unidades vuelven al stock. Un pedido cancelado no se puede reactivar.</p>
+}

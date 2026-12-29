@@ -1,0 +1,44 @@
+<section
+  class="carrusel"
+  (mouseenter)="pausar(true)"
+  (mouseleave)="pausar(false)"
+  aria-label="Promociones destacadas">
+
+  @for (s of slides(); track s.titulo; let i = $index) {
+    <div
+      class="slide"
+      [class]="'slide ' + s.clase"
+      [class.visible]="i === actual()"
+      [attr.aria-hidden]="i !== actual()">
+
+      <div class="texto">
+        <span class="etiqueta">{{ s.etiqueta }}</span>
+        <h2>{{ s.titulo }}</h2>
+        <p>{{ s.texto }}</p>
+        <a class="cta" [routerLink]="s.enlace" [tabindex]="i === actual() ? 0 : -1">{{ s.boton }}</a>
+      </div>
+
+      <div class="fotos">
+        @for (p of s.productos; track p.id) {
+          <figure>
+            <img [src]="imagen(p)" [alt]="p.name" loading="lazy">
+            <figcaption>{{ p.name }}</figcaption>
+          </figure>
+        }
+      </div>
+    </div>
+  }
+
+  <button class="flecha izq" (click)="anterior()" aria-label="Anterior">‹</button>
+  <button class="flecha der" (click)="siguiente()" aria-label="Siguiente">›</button>
+
+  <div class="puntos">
+    @for (s of slides(); track s.titulo; let i = $index) {
+      <button
+        class="punto"
+        [class.activo]="i === actual()"
+        (click)="ir(i)"
+        [attr.aria-label]="'Ir a la diapositiva ' + (i + 1)"></button>
+    }
+  </div>
+</section>

@@ -1,0 +1,181 @@
+/* ESTILOS GLOBALES: afectan a toda la aplicacion */
+
+/* Variables: la paleta de colores. Cambias un valor aqui y cambia en toda la tienda */
+:root {
+  --azul: #0b2a6f;
+  --azul-claro: #1d4fd7;
+  --naranja: #ff6a13;
+  --naranja-oscuro: #e0570a;
+  --fondo: #f2f4f8;
+  --blanco: #ffffff;
+  --texto: #1f2937;
+  --gris: #6b7280;
+  --borde: #e3e7ee;
+}
+
+/* box-sizing: el padding y el borde ya no agrandan los elementos */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+a {
+  color: var(--azul-claro);
+}
+
+/* ---------- Clases reutilizables (las usan varias páginas) ---------- */
+
+/* Título de sección con franja naranja */
+.titulo {
+  font-size: 1.8rem;
+  margin: 0 0 1.5rem;
+  color: var(--azul);
+  border-left: 5px solid var(--naranja);
+  padding-left: 0.75rem;
+}
+
+/* Cuadrícula de productos: tantas columnas como quepan, mínimo 230px cada una */
+.grid-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Cabecera de sección: título a la izquierda, enlace "Ver todas" a la derecha */
+.seccion-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.seccion-cabecera .titulo {
+  margin: 0;
+}
+
+.ver-todas {
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ver-todas:hover {
+  text-decoration: underline;
+}
+
+/* Mensaje de aviso (cargando / error / vacío) */
+.aviso {
+  padding: 1.25rem;
+  background: var(--blanco);
+  border: 1px dashed var(--borde);
+  border-radius: 10px;
+  color: var(--gris);
+  text-align: center;
+}
+
+.aviso.error {
+  color: #b42318;
+  border-color: #f4b4ae;
+  background: #fff5f4;
+}
+
+.aviso.ok {
+  color: #15803d;
+  border: 1px solid #86efac;
+  background: #f0fdf4;
+}
+
+/* ---------- Panel de administración (compartido por sus pantallas) ---------- */
+
+.btn {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--blanco);
+  color: var(--texto);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--azul-claro);
+  color: var(--azul-claro);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn-primario {
+  background: var(--naranja);
+  border-color: var(--naranja);
+  color: var(--blanco);
+}
+
+.btn-primario:hover:not(:disabled) {
+  background: var(--naranja-oscuro);
+  border-color: var(--naranja-oscuro);
+  color: var(--blanco);
+}
+
+.btn-peligro:hover:not(:disabled) {
+  border-color: #c00;
+  color: #c00;
+}
+
+.tabla-caja {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabla th {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  background: #f6f8fc;
+  color: var(--gris);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tabla td {
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--borde);
+  vertical-align: middle;
+}
+
+/* Etiquetas de estado de un pedido */
+.estado {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  background: #eef1f6;
+  color: var(--gris);
+}
+
+.estado-pendiente { background: #fff3e8; color: var(--naranja-oscuro); }
+.estado-pagado    { background: #e8efff; color: var(--azul-claro); }
+.estado-enviado   { background: #e0f2fe; color: #0369a1; }
+.estado-entregado { background: #dcfce7; color: #15803d; }
+.estado-cancelado { background: #fee2e2; color: #b42318; }

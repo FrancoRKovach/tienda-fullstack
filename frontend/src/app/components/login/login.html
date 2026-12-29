@@ -1,0 +1,31 @@
+<section class="caja">
+  <h2>{{ modo() === 'login' ? 'Iniciar sesión' : 'Crear cuenta' }}</h2>
+
+  <form (ngSubmit)="enviar()">
+    @if (modo() === 'registro') {
+      <label>Nombre
+        <input type="text" name="name" [(ngModel)]="name" required>
+      </label>
+    }
+    <label>Email
+      <input type="email" name="email" [(ngModel)]="email" required>
+    </label>
+    <label>Contraseña
+      <input type="password" name="password" [(ngModel)]="password" required minlength="6">
+    </label>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <button type="submit" class="boton">
+      {{ modo() === 'login' ? 'Ingresar' : 'Registrarme' }}
+    </button>
+  </form>
+
+  @if (modo() === 'login') {
+    <p>¿No tienes cuenta? <a routerLink="/registro">Regístrate</a></p>
+  } @else {
+    <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+  }
+</section>

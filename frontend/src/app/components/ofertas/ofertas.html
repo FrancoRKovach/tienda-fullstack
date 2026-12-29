@@ -1,0 +1,24 @@
+<section class="banner">
+  <div>
+    <span class="sello">Ofertas de la semana</span>
+    <h2>Hasta {{ maxDescuento() }}% OFF</h2>
+    <p>Descuentos reales en ropa, calzado y accesorios. Stock limitado, aprovéchalos antes de que se agoten.</p>
+  </div>
+  <div class="cifra">{{ productos().length }}<small>productos en oferta</small></div>
+</section>
+
+@if (estado() === 'cargando') {
+  <p class="aviso">Cargando ofertas...</p>
+} @else if (estado() === 'error') {
+  <p class="aviso error">
+    No pudimos cargar las ofertas. Revisa que el servidor de Laravel y MySQL estén encendidos.
+  </p>
+} @else {
+  <div class="grid-productos">
+    @for (p of ordenados(); track p.id) {
+      <app-tarjeta-producto [producto]="p" />
+    } @empty {
+      <p class="aviso">Por ahora no hay ofertas. ¡Vuelve pronto!</p>
+    }
+  </div>
+}

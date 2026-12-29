@@ -1,0 +1,11 @@
+<section class="admin">
+  <h2 class="titulo">Panel de administración</h2>
+
+  <nav class="pestanas">
+    <a routerLink="/admin" routerLinkActive="activa" [routerLinkActiveOptions]="{ exact: true }">Resumen</a>
+    <a routerLink="/admin/productos" routerLinkActive="activa">Productos</a>
+    <a routerLink="/admin/pedidos" routerLinkActive="activa">Pedidos</a>
+  </nav>
+
+  <router-outlet />
+</section>

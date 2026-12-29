@@ -1,0 +1,53 @@
+<header class="cabecera">
+  <div class="cabecera-contenido">
+    <a routerLink="/" class="logo">Mi<span class="logo-acento">Tienda</span></a>
+    <nav class="menu">
+      <a routerLink="/" routerLinkActive="activa" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/catalogo" routerLinkActive="activa">Catálogo</a>
+      <a routerLink="/ofertas" routerLinkActive="activa" class="ofertas">Ofertas</a>
+      <a routerLink="/carrito" routerLinkActive="activa">Carrito ({{ carrito.cantidadTotal() }})</a>
+      @if (auth.logueado()) {
+        <a routerLink="/pedidos" routerLinkActive="activa">Mis pedidos</a>
+        @if (auth.esAdmin()) {
+          <a routerLink="/admin" routerLinkActive="activa" class="admin">Administración</a>
+        }
+        <span class="saludo">Hola, {{ auth.usuario()?.name }}</span>
+        <a href="#" (click)="auth.logout(); $event.preventDefault()">Salir</a>
+      } @else {
+        <a routerLink="/login" routerLinkActive="activa">Ingresar</a>
+        <a routerLink="/registro" routerLinkActive="activa">Registrarse</a>
+      }
+    </nav>
+  </div>
+</header>
+
+<main class="contenido">
+  <router-outlet />
+</main>
+
+<footer class="pie">
+  <div class="pie-contenido">
+    <div class="pie-columna">
+      <span class="pie-logo">Mi<span class="logo-acento">Tienda</span></span>
+      <p>Ropa, calzado y accesorios para todos los días. Proyecto de práctica hecho con Laravel, Angular y MySQL.</p>
+    </div>
+    <div class="pie-columna">
+      <h4>Tienda</h4>
+      <a routerLink="/catalogo">Catálogo</a>
+      <a routerLink="/ofertas">Ofertas</a>
+      <a routerLink="/carrito">Mi carrito</a>
+    </div>
+    <div class="pie-columna">
+      <h4>Mi cuenta</h4>
+      <a routerLink="/login">Ingresar</a>
+      <a routerLink="/registro">Crear cuenta</a>
+    </div>
+    <div class="pie-columna">
+      <h4>Ayuda</h4>
+      <span>Envíos gratis desde $80</span>
+      <span>Cambios dentro de 30 días</span>
+      <span>3 cuotas sin interés</span>
+    </div>
+  </div>
+  <div class="pie-copy">© {{ anio }} MiTienda · Proyecto de práctica</div>
+</footer>

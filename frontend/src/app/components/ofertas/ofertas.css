@@ -1,0 +1,60 @@
+/* Banner de cabecera */
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 2.25rem;
+  margin-bottom: 2rem;
+  border-radius: 16px;
+  color: var(--blanco);
+  background: linear-gradient(120deg, var(--naranja) 0%, #ff9446 100%);
+}
+
+.sello {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.banner h2 {
+  margin: 0.6rem 0 0.4rem;
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+
+.banner p {
+  margin: 0;
+  max-width: 520px;
+  opacity: 0.95;
+}
+
+/* Cifra grande de la derecha */
+.cifra {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cifra small {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+}
